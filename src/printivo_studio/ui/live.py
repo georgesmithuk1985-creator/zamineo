@@ -42,7 +42,9 @@ def native_dir() -> Path:
 
 
 def camera_state() -> str:
-    """unsupported | missing | ready: whether Windows knows the virtual camera of this version."""
+    """store | unsupported | missing | ready: whether Windows knows the virtual camera of this version."""
+    if paths.is_packaged():                                 # setting it up needs the administrator, so the Store version comes without it
+        return "store"
     if sys.platform != "win32" or sys.getwindowsversion().build < 22000 or not (native_dir() / "ZamineoCamera.exe").is_file():
         return "unsupported"
     import winreg

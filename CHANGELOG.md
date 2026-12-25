@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.1 (beta), December 2026
+
+Prepared for the Microsoft Store, with one repair.
+
+- Repaired: when a job was stopped in its first seconds, a small lock file could stay behind. From then on every job waited about a minute and then drew without the graphics card.
+- The program can be packed for the Microsoft Store (`packaging/msix.ps1`). That version comes without the virtual camera, because setting it up needs the administrator.
+- New page: [privacy policy](PRIVACY.md).
+
 ## 1.3.0 (beta), December 2026
 
 The first public version.

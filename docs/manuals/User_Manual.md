@@ -44,7 +44,7 @@ Choose **Live** in the menu. The camera picture gets the studio behind you at on
 
 **YouTube:** open YouTube Studio from the tab **Send**, create a live stream there (the first time YouTube may need up to 24 hours to allow it), copy the stream key, save it in the program and press **Go live**. Who can see the stream is set in YouTube Studio; choose private for the first try. The program connects again by itself after a break, and recording goes on. Other services work with **Other address**.
 
-**Zoom and OBS (Windows 11 only):** press **Set up the virtual camera** once; Windows asks for the administrator. Then switch it on and choose `Zamineo Camera` in the other program. Take the sound from your own microphone there.
+**Zoom and OBS (Windows 11 only):** press **Set up the virtual camera** once; Windows asks for the administrator. Then switch it on and choose `Zamineo Camera` in the other program. Take the sound from your own microphone there. The version of the Microsoft Store comes without the virtual camera, because setting it up needs the administrator.
 
 The number of pictures a second stands in the corner. Below 24 the program says what helps: more light, lighter edges, 720p, or closing other programs. Processing of files pauses while the camera is on and goes on afterwards.
 

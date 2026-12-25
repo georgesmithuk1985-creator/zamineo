@@ -12,6 +12,10 @@ import numpy as np
 
 from .render_graph import MAP_H, MAP_W
 
+# pyopencl reads this once, when it is loaded, so it stands here and not in a function. Its folder of built programs has a lock file; a helper
+# that is ended while it builds leaves the lock behind, and every later job would wait a minute and then draw without the graphics card.
+os.environ["PYOPENCL_NO_CACHE"] = "1"
+
 log = logging.getLogger("printivo.render")
 
 SOURCE = """
@@ -183,7 +187,6 @@ def pick_device():
     if os.environ.get("PRINTIVO_NO_OPENCL"):
         return None
     try:
-        os.environ.setdefault("PYOPENCL_NO_CACHE", "1")                  # building takes under a second; leave no files in the user's folders
         import pyopencl as cl
         found = [d for p in cl.get_platforms() for d in p.get_devices(cl.device_type.GPU)]
     except Exception as exc:                                             # no driver with OpenCL, or no package

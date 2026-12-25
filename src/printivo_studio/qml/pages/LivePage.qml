@@ -360,8 +360,8 @@ Item {
                     Segmented { objectName: "live_bitrate"; Layout.fillWidth: true; stretch: true; enabled: !page.casting; opacity: enabled ? 1 : 0.5; name: Store.s.live_rate; options: [3, 4.5, 6, 8].map(n => ({ key: n, label: Fmt.n(n, n % 1 ? 1 : 0) })); current: page.o.bitrate; onPicked: key => page.live.setOption("bitrate", key) }
                 }
                 Note { visible: page.casting && page.v.broadcast === "on"; iconName: "cast"; tone: Theme.good; text: Fmt.f(Store.s.live_rate_now, { n: Fmt.n(page.v.live_rate, 1), lost: page.v.live_dropped, breaks: page.v.live_breaks }) }
-                Divider {}
-                PanelTitle { title: Store.s.live_virtual_title; text: Store.s.live_virtual_text }
+                Divider { visible: page.v.virtual_state !== "store" }
+                PanelTitle { visible: page.v.virtual_state !== "store"; title: Store.s.live_virtual_title; text: Store.s.live_virtual_text }
                 Note { visible: page.v.virtual_state === "unsupported"; text: Fmt.t(Store.s.live_virtual_none) }
                 GButton { objectName: "live_virtual_install"; visible: page.v.virtual_state === "missing"; Layout.fillWidth: true; iconName: "shield-check"; busy: page.v.virtual_busy === true; text: Store.s.live_virtual_install; onTriggered: Ui.confirm({ title: Store.s.live_virtual_install, text: Store.s.live_virtual_ask, icon: "shield-check", accept: Store.s.live_virtual_go, run: () => page.live.installCamera(true) }) }
                 RowLayout {

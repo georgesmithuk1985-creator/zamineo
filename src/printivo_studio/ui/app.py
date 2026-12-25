@@ -101,7 +101,7 @@ def main(args: list[str]) -> int:
     if paths.is_portable():                                  # nothing is left behind on the computer
         os.environ["QML_DISK_CACHE_PATH"] = str(paths.config_dir() / "qmlcache")
         os.environ["QSG_RHI_DISABLE_DISK_CACHE"] = "1"
-    if sys.platform == "win32":
+    if sys.platform == "win32" and not paths.is_packaged():  # a Store package has its own number, which the taskbar needs
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("GeorgeSmith.Zamineo")
     app = QGuiApplication(sys.argv[:1])

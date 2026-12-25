@@ -79,4 +79,13 @@ with zipfile.ZipFile(app / "source" / "Zamineo_source.zip", "w", zipfile.ZIP_DEF
     for f in ("requirements.txt", "requirements.lock.txt", "README.md", "models/SHA256SUMS.txt"):
         if (ROOT / f).exists():
             z.write(ROOT / f, f)
+# This package goes to other people: no private name and no key may be in it. The names stand in a file that is not part of the source code.
+words = ROOT / "publish" / "private_words.txt"
+if words.is_file():
+    private = re.compile(words.read_text("utf-8").split()[0].encode() + rb"|AIza[0-9A-Za-z_\-]{35}|\bsk[-_][0-9A-Za-z_\-]{20,}|\bgh[pousr]_\w{30,}|github_pat_\w{20,}", re.I)
+    with zipfile.ZipFile(app / "source" / "Zamineo_source.zip") as z:
+        inside = [(i.filename, z.read(i)) for i in z.infolist()] + [(str(f.relative_to(app)), f.read_bytes()) for d in ("docs", "licenses") for f in (app / d).rglob("*") if f.is_file()]
+    found = [n for n, data in inside if private.search(re.sub(rb"base64,[A-Za-z0-9+/=]+", b"", data))]
+    if found:
+        sys.exit("private name or key in: " + ", ".join(found))
 print(len(manifest), "models,", len(rows), "packages")

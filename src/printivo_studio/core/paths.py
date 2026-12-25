@@ -39,6 +39,15 @@ def is_portable() -> bool:
     return is_frozen() and not os.environ.get("PRINTIVO_HOME") and (app_dir() / "portable.txt").is_file()
 
 
+def is_packaged() -> bool:
+    """True for the version of the Microsoft Store: Windows runs the program as an installed package (packaging/msix.ps1)."""
+    if sys.platform != "win32":
+        return False
+    import ctypes
+    size = ctypes.c_uint32(0)
+    return ctypes.windll.kernel32.GetCurrentPackageFullName(ctypes.byref(size), None) != 15700      # 15700: no package
+
+
 def assets_dir() -> Path:
     if is_frozen():      # PyInstaller: _MEIPASS is the `_internal` folder of a one-folder build
         return Path(getattr(sys, "_MEIPASS", app_dir() / "_internal")) / "assets"

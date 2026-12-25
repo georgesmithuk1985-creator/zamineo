@@ -25,7 +25,7 @@
 - Relighting and the engine with finer edges are not offered live, they are too slow for it.
 - 1080p at most, 30 pictures a second at most. On the test computer (Radeon 680M, other camera program running beside it): 20 to 30.
 - A camera that another program is using is shared with it: Zamineo then gets the size the other program has chosen. Only the few cameras that exist in DirectShow alone must be free.
-- The virtual camera needs Windows 11 (build 22000) and one permission of the administrator. It carries no sound.
+- The virtual camera needs Windows 11 (build 22000) and one permission of the administrator. It carries no sound. The version of the Microsoft Store comes without it.
 - A graphics card with OpenCL is required.
 - The interface tests use a clip in place of the camera; the camera part itself was measured with one real webcam and its microphone. The broadcast was tested with a receiver on the same computer in place of YouTube. See `LIVE.md` for what was not tested.
 

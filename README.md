@@ -87,7 +87,7 @@ The full list is in [Known limits](docs/en/LIMITATIONS.md).
 
 Everything runs on your computer. The program has no account, no advertising and no tracking.
 
-Paid online services (fal.ai, Google AI Studio, or your own server) are optional and switched off at first. Before every paid job you see what is sent, where it goes and what it should cost, and you have to agree. Your keys are stored in the Windows Credential Manager.
+Paid online services (fal.ai, Google AI Studio, or your own server) are optional and switched off at first. Before every paid job you see what is sent, where it goes and what it should cost, and you have to agree. Your keys are stored in the Windows Credential Manager. Details: [privacy policy](PRIVACY.md).
 
 ## Pictures
 
