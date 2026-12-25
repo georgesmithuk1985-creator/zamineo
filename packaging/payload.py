@@ -1,0 +1,82 @@
+"""Adds what PyInstaller does not collect: models, licences, manuals and the source code (required by the GPL)."""
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+from importlib import metadata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from printivo_studio.engines.registry import ENGINES                      # noqa: E402
+from printivo_studio.engines.rvm import FIXED                             # noqa: E402
+from printivo_studio.live.matte import NETWORKS                            # noqa: E402
+from printivo_studio.pipeline.relight import DEPTH_MODEL                   # noqa: E402
+
+app = Path(sys.argv[1])
+known = {}
+for line in (ROOT / "models" / "SHA256SUMS.txt").read_text("utf-8").splitlines():
+    parts = line.split(maxsplit=1)
+    if len(parts) == 2:
+        known[parts[1].lstrip("*").strip().replace("\\", "/").removeprefix("models/")] = parts[0].lower()
+
+MODEL_LICENCE = {"rvm": "GPL-3.0", "vitmatte_s": "Apache-2.0"}
+files = {str(DEPTH_MODEL): "Apache-2.0", FIXED: MODEL_LICENCE["rvm"]}         # FIXED: same network in one piece, for DirectML; engines run without it, slower
+files.update({f: MODEL_LICENCE["rvm"] for f, _ in NETWORKS.values()})                   # the page "Live"
+for spec in ENGINES.values():
+    files.update({f: MODEL_LICENCE[f.split("/")[0]] for f in spec.files})             # a new model must be named here on purpose
+manifest = []
+for name, lic in files.items():
+    src, dst = ROOT / "models" / name, app / "models" / name
+    digest = hashlib.sha256(src.read_bytes()).hexdigest()
+    if known.get(name) != digest:
+        sys.exit(f"{name}: checksum is not the recorded one")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if not dst.exists() or dst.stat().st_size != src.stat().st_size:
+        shutil.copy2(src, dst)
+    manifest.append(dict(file=name, sha256=digest, bytes=src.stat().st_size, license=lic))
+(app / "models" / "MODELS.json").write_text(json.dumps(manifest, indent=1), "utf-8")
+
+(app / "camera").mkdir(exist_ok=True)                                                  # the virtual camera (native/build.sh)
+for f in ("ZamineoCamera.exe", "ZamineoVCam.dll"):
+    shutil.copy2(ROOT / "native" / "bin" / f, app / "camera" / f)
+
+for f in (ROOT / "licenses").iterdir():
+    shutil.copy2(f, app / "licenses" / f.name)
+packages = app / "licenses" / "python_packages"
+shutil.rmtree(packages, ignore_errors=True)
+packages.mkdir()
+inside = {p.name.lower() for p in (app / "_internal").iterdir()}
+toc = app.parents[1] / "work" / "Zamineo" / "PYZ-00.toc"                       # pure Python modules inside the exe
+inside |= {m.lower() for m in re.findall(r"^\s*\(?\[?\('([A-Za-z0-9_]+)", toc.read_text("utf-8"), re.M)}
+inside.discard("pyside6")                                                               # named below; other PySide6 wheels are not shipped
+rows = []
+for d in metadata.distributions():
+    tops = {str(f).split("/")[0].lower() for f in d.files or [] if "/" in str(f)}
+    name = d.metadata["Name"]
+    tops |= {str(f)[:-3].lower() for f in d.files or [] if str(f).endswith(".py") and "/" not in str(f)}
+    tops |= {str(f).lower() for f in d.files or [] if str(f).endswith(".pyd") and "/" not in str(f)}       # one compiled file, no folder
+    if not (tops & inside) and name not in ("PySide6_Essentials", "PySide6_Addons"):
+        continue
+    lic = d.metadata.get("License-Expression") or (d.metadata.get("License") or "").splitlines()[:1] or [c.split("::")[-1].strip() for c in d.metadata.get_all("Classifier") or [] if c.startswith("License")]
+    rows.append(f"{name} {d.version}: {lic if isinstance(lic, str) else ', '.join(lic)}")
+    texts = [f for f in d.files or [] if any(k in f.name.upper() for k in ("LICENSE", "LICENCE", "COPYING", "NOTICE")) and f.suffix.lower() in ("", ".txt", ".md", ".rst")]
+    out = "\n\n".join(Path(d.locate_file(f)).read_text("utf-8", "replace") for f in texts if Path(d.locate_file(f)).is_file())
+    if out:
+        (packages / f"{name}.txt").write_text(out, "utf-8")
+(packages / "PACKAGES.txt").write_text("\n".join(sorted(rows, key=str.lower)), "utf-8")
+
+subprocess.run([sys.executable, str(ROOT / "tools" / "make_manual.py"), str(app / "docs")], check=True)
+with zipfile.ZipFile(app / "source" / "Zamineo_source.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    # docs/reports and the final report are left out: they describe tests of the finished Setup itself
+    for d in ("src", "assets", "packaging", "tests", "tools", "benchmarks", "cloud_worker", "docs", "licenses", "native"):
+        for f in (ROOT / d).rglob("*"):
+            if f.is_file() and "__pycache__" not in f.parts and "reports" not in f.parts and f.name != "گزارش_نهایی.md" and f.parent.name not in ("bin", "obj") and f.suffix not in (".pyc", ".mp4", ".mov", ".npz", ".onnx"):
+                z.write(f, f.relative_to(ROOT))
+    for f in ("requirements.txt", "requirements.lock.txt", "README.md", "models/SHA256SUMS.txt"):
+        if (ROOT / f).exists():
+            z.write(ROOT / f, f)
+print(len(manifest), "models,", len(rows), "packages")

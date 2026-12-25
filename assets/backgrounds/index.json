@@ -1,0 +1,34 @@
+[
+ {
+  "id": "sample_dark_lamp",
+  "file": "sample_dark_lamp.jpg",
+  "category": "black_orange",
+  "fa": "دیوار تیره و چراغ گرم",
+  "en": "Dark wall, warm lamp",
+  "license": "CC0, polyhaven.com/a/blue_photo_studio"
+ },
+ {
+  "id": "sample_blue_room",
+  "file": "sample_blue_room.jpg",
+  "category": "white_blue",
+  "fa": "اتاق آبی و پنجره",
+  "en": "Blue room with windows",
+  "license": "CC0, polyhaven.com/a/blue_photo_studio"
+ },
+ {
+  "id": "sample_wood_wall",
+  "file": "sample_wood_wall.jpg",
+  "category": "wooden_shelf",
+  "fa": "دیوار چوبی",
+  "en": "Wooden wall",
+  "license": "CC0, polyhaven.com/a/colorful_studio"
+ },
+ {
+  "id": "sample_neon",
+  "file": "sample_neon.jpg",
+  "category": "black_purple",
+  "fa": "استودیوی نئون",
+  "en": "Neon studio",
+  "license": "CC0, polyhaven.com/a/neon_photostudio"
+ }
+]

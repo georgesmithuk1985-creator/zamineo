@@ -1,0 +1,2 @@
+Do not delete this file. It tells the program that it is portable: settings and projects stay in the folder "Data" beside the program.
+این فایل را پاک نکنید. به برنامه می‌گوید که پورتابل است: تنظیمات و پروژه‌ها در پوشهٔ Data کنار برنامه می‌مانند.

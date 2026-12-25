@@ -1,0 +1,4 @@
+singleton Theme Theme.qml
+singleton Store Store.qml
+singleton Fmt Fmt.qml
+singleton Ui Ui.qml

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+venv/
+build/
+dist/
+release/
+models/*
+!models/SHA256SUMS.txt
+cache/
+logs/
+outputs/
+samples/
+native/bin/
+native/obj/

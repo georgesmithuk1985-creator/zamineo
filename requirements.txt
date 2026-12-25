@@ -1,0 +1,15 @@
+# What the finished program needs (exact tested versions of everything, build and test tools included: requirements.lock.txt)
+PySide6==6.12.1
+onnxruntime-directml==1.24.4      # NVIDIA cards with CUDA: see docs/en/HARDWARE.md
+onnx==1.24.0
+pyopencl==2026.1.5                # builds the finished picture on the graphics card (pipeline/render_cl.py)
+av==19.1.0                        # camera, microphone, recording and broadcast of the page "Live"
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+psutil==7.2.2
+requests==2.34.2
+keyring==25.7.0
+# build and tests
+pyinstaller==6.22.3
+pytest==9.2.0
+markdown-it-py==4.4.0

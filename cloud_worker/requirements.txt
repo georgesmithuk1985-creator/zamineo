@@ -1,0 +1,8 @@
+# Linux or Windows machine with an NVIDIA card, Python 3.13, FFmpeg on PATH.
+# Same ONNX Runtime version as in the app. This version is built for CUDA 12.8; the extras bring the CUDA and cuDNN
+# libraries, so only the NVIDIA driver has to be installed (570 or newer).
+onnxruntime-gpu[cuda,cudnn]==1.24.4
+numpy>=2.1
+opencv-python-headless>=4.10
+fastapi==0.168.4
+uvicorn==0.58.0

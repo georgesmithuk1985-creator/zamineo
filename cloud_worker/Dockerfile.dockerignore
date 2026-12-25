@@ -1,0 +1,5 @@
+*
+!src
+!cloud_worker
+!models/rvm/rvm_resnet50_fp32.onnx
+**/__pycache__
