@@ -6,7 +6,7 @@ Programmer and creator: **George Smith**
 
 ## Install
 
-1. Open `Zamineo_Setup_1.3.0.exe`.
+1. Open `Zamineo_Setup_1.3.1.exe`.
 2. If Windows shows "Windows protected your PC", choose **More info**, then **Run anyway**. The message appears because the program has no paid code signature.
 3. Follow the pages and finish. A desktop shortcut is created.
 4. On the first start, open **Settings** and put the project folder on a drive with plenty of free space.
@@ -17,7 +17,7 @@ If the program is open during the installation, Setup says so and closes it. A v
 
 ### Portable version
 
-`Zamineo_Portable_1.3.0.exe` installs nothing. Put it in a folder with at least 2 GB of free space, open it and press **Start**: the program is unpacked beside it into `Zamineo Portable` and starts. Next time the same file opens it at once. Settings and projects stay in `Data` inside that folder, so the whole folder can move to another drive or computer. Your original videos are not copied: take them along. API keys stay on the computer for safety. To keep the projects of an older portable version, copy its `Data` folder into the new folder before the first use. To remove the program, delete the folder. If you set up the virtual camera, remove it first in **Live**, tab **Send**. Take the exports and projects you need out of `Data` first, because they are deleted with it.
+`Zamineo_Portable_1.3.1.exe` installs nothing. Put it in a folder with at least 2 GB of free space, open it and press **Start**: the program is unpacked beside it into `Zamineo Portable` and starts. Next time the same file opens it at once. Settings and projects stay in `Data` inside that folder, so the whole folder can move to another drive or computer. Your original videos are not copied: take them along. API keys stay on the computer for safety. To keep the projects of an older portable version, copy its `Data` folder into the new folder before the first use. To remove the program, delete the folder. If you set up the virtual camera, remove it first in **Live**, tab **Send**. Take the exports and projects you need out of `Data` first, because they are deleted with it.
 
 ## Start, themes and colours
 

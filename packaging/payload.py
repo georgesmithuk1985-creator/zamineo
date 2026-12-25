@@ -15,6 +15,7 @@ from printivo_studio.engines.registry import ENGINES                      # noqa
 from printivo_studio.engines.rvm import FIXED                             # noqa: E402
 from printivo_studio.live.matte import NETWORKS                            # noqa: E402
 from printivo_studio.pipeline.relight import DEPTH_MODEL                   # noqa: E402
+from source_files import FOLDERS, wanted                                   # noqa: E402  (this folder)
 
 app = Path(sys.argv[1])
 known = {}
@@ -71,21 +72,23 @@ for d in metadata.distributions():
 
 subprocess.run([sys.executable, str(ROOT / "tools" / "make_manual.py"), str(app / "docs")], check=True)
 with zipfile.ZipFile(app / "source" / "Zamineo_source.zip", "w", zipfile.ZIP_DEFLATED) as z:
-    # docs/reports and the final report are left out: they describe tests of the finished Setup itself
-    for d in ("src", "assets", "packaging", "tests", "tools", "benchmarks", "cloud_worker", "docs", "licenses", "native"):
+    for d in FOLDERS:
         for f in (ROOT / d).rglob("*"):
-            if f.is_file() and "__pycache__" not in f.parts and "reports" not in f.parts and f.name != "گزارش_نهایی.md" and f.parent.name not in ("bin", "obj") and f.suffix not in (".pyc", ".mp4", ".mov", ".npz", ".onnx"):
+            if f.is_file() and wanted(f.relative_to(ROOT).as_posix()) and f.name != "گزارش_نهایی.md":
                 z.write(f, f.relative_to(ROOT))
     for f in ("requirements.txt", "requirements.lock.txt", "README.md", "models/SHA256SUMS.txt"):
         if (ROOT / f).exists():
             z.write(ROOT / f, f)
-# This package goes to other people: no private name and no key may be in it. The names stand in a file that is not part of the source code.
+# This package goes to other people: no private name and no key may be in it. The names stand in a file that is not part of the source code:
+# first line = names, which may be nowhere; all lines = also folders of the developer's computer, which may not be in the source code.
 words = ROOT / "publish" / "private_words.txt"
 if words.is_file():
-    private = re.compile(words.read_text("utf-8").split()[0].encode() + rb"|AIza[0-9A-Za-z_\-]{35}|\bsk[-_][0-9A-Za-z_\-]{20,}|\bgh[pousr]_\w{30,}|github_pat_\w{20,}", re.I)
+    lines, keys = words.read_text("utf-8").split(), r"|AIza[0-9A-Za-z_\-]{35}|\bsk[-_][0-9A-Za-z_\-]{20,}|\bgh[pousr]_\w{30,}|github_pat_\w{20,}"
+    names, all_words = (re.compile((w + keys).encode(), re.I) for w in (lines[0], "|".join(lines)))
     with zipfile.ZipFile(app / "source" / "Zamineo_source.zip") as z:
-        inside = [(i.filename, z.read(i)) for i in z.infolist()] + [(str(f.relative_to(app)), f.read_bytes()) for d in ("docs", "licenses") for f in (app / d).rglob("*") if f.is_file()]
-    found = [n for n, data in inside if private.search(re.sub(rb"base64,[A-Za-z0-9+/=]+", b"", data))]
+        inside = [(all_words, i.filename, z.read(i)) for i in z.infolist()]
+    inside += [(names, str(f.relative_to(app)), f.read_bytes()) for d in ("docs", "licenses") for f in (app / d).rglob("*") if f.is_file()]
+    found = [n for look, n, data in inside if look.search(re.sub(rb"base64,[A-Za-z0-9+/=]+", b"", data))]
     if found:
         sys.exit("private name or key in: " + ", ".join(found))
 print(len(manifest), "models,", len(rows), "packages")

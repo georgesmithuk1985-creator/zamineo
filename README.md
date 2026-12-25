@@ -42,15 +42,15 @@ Go to [Releases](../../releases) and choose one file:
 
 | File | For whom |
 |---|---|
-| `Zamineo_Setup_1.3.0.exe` | Most people. Installs the program. |
-| `Zamineo_Portable_1.3.0.exe` | Installs nothing. Unpacks itself beside the file. |
+| `Zamineo_Setup_1.3.1.exe` | Most people. Installs the program. |
+| `Zamineo_Portable_1.3.1.exe` | Installs nothing. Unpacks itself beside the file. |
 
 Both files are about 535 MB, because the AI models are included.
 
 **Windows may show "Windows protected your PC".** The program has no paid code signature yet. Choose **More info**, then **Run anyway**. To check that your file is the original, compare its SHA-256 value with the one in the release notes:
 
 ```powershell
-Get-FileHash .\Zamineo_Setup_1.3.0.exe
+Get-FileHash .\Zamineo_Setup_1.3.1.exe
 ```
 
 ## What you need
@@ -75,7 +75,7 @@ A faster graphics card should help, but we have not measured one yet. The progra
 
 ## Beta: please read
 
-Version 1.3.0 is a public test version. So far it has been tested on one computer only.
+Version 1.3.1 is a public test version. So far it has been tested on one computer only.
 
 - **Not tested yet:** a real YouTube broadcast, the virtual camera inside Zoom and OBS, NVIDIA and Intel graphics, Windows 10, and original recordings from a wide range of phones.
 - **Fast hands** look soft on the live page, because the camera itself blurs them. More light helps.
